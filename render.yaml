@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: soleo
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FLW_SECRET_KEY     # clé secrète Flutterwave (test puis live)
+        sync: false
+      - key: FLW_SECRET_HASH    # secret hash du webhook Flutterwave
+        sync: false
+      - key: BASE_URL           # URL Render publique, ex. https://soleo.onrender.com
+        sync: false
+      - key: ADMIN_TOKEN        # token long pour /api/admin/leads
+        sync: false
+      - key: REPORT_PRICE
+        value: "2000"
+      - key: CURRENCY
+        value: "XOF"
+    # --- ÉTAPE 2 (persistance) : décommenter pour un disque persistant ---
+    # disk:
+    #   name: soleo-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # puis ajouter une env var DB_PATH=/var/data/soleo.db
